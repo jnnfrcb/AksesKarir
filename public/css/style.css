@@ -1,0 +1,1555 @@
+
+:root {
+  --blue-darker: #142232;
+  --blue-dark: #2C486B;
+  --blue-normal: #3A608E;
+  --blue-light: #EBEFF4;
+  --btn-nav: #142232;
+  --teal: #006A61;
+  --teal-text: #B6DBD8;
+  --white: #FFFFFF;
+  --black: #000000;
+  --gray: #595959;
+  --grad-auth: linear-gradient(180deg, #FFFFFF 0%, #ABC4E1 100%);
+  --grad-button: linear-gradient(180deg, #3A608E 0%, #2C486B 100%);
+  --radius: 40px;
+  --radius-card: 20px;
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --lh-12: 16px;
+  --lh-14: 20px;
+  --lh-16: 24px;
+  --lh-20: 28px;
+  --cols: 4;
+  --margin: 20px;
+  --gutter: 16px;
+  --max: 1040px;
+  --border: #D5DDE8;
+  --placeholder: #D9D9D9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: var(--fs-14);
+  font-weight: 400;
+  line-height: var(--lh-14);
+  color: var(--black);
+  background: var(--white);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue-normal);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Tipografi ---------- */
+.logo {
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: 700;
+  color: var(--blue-darker);
+}
+
+.title {
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: 600;
+  color: var(--blue-darker);
+}
+
+.subtitle {
+  font-size: var(--fs-16);
+  line-height: var(--lh-16);
+  font-weight: 600;
+  color: var(--blue-darker);
+}
+
+.text {
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  color: var(--gray);
+}
+
+.text-small {
+  font-size: var(--fs-12);
+  line-height: var(--lh-12);
+  color: var(--gray);
+}
+
+.text-black {
+  color: var(--black);
+}
+
+.center {
+  text-align: center;
+}
+
+/* ---------- Header & Navbar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--white);
+  border-bottom: 1px solid var(--blue-light);
+}
+
+.topbar__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 16px var(--margin);
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--blue-darker);
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background: var(--blue-light);
+}
+
+.nav-toggle .icon-close {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .icon-open {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* Menu mobile */
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: -1px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px var(--margin) 20px;
+  background: var(--white);
+  box-shadow: 0 12px 16px rgba(20, 34, 50, .12);
+}
+
+.menu.is-open {
+  display: flex;
+}
+
+.menu a {
+  display: block;
+  padding: 12px 16px;
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  font-weight: 500;
+  color: var(--blue-darker);
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  background: var(--blue-light);
+}
+
+.menu .btn,
+.menu .btn:hover {
+  margin-top: 4px;
+  width: 100%;
+  padding: 12px 24px;
+  color: var(--white);
+  background: var(--btn-nav);
+}
+
+.menu .btn:hover {
+  filter: brightness(1.3);
+}
+
+/* ---------- Layout grid ---------- */
+.page {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-content: start;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 24px var(--margin) 48px;
+}
+
+.page>* {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.grid-2>* {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+/* ---------- Button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 24px;
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  font-weight: 400;
+  color: var(--white);
+  background: var(--grad-button);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: center;
+  transition: filter .15s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.12);
+}
+
+.btn--auto {
+  width: auto;
+}
+
+.btn--small {
+  padding: 8px 20px;
+  font-size: var(--fs-12);
+  line-height: var(--lh-12);
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.btn-row .btn {
+  width: 100%;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+/* ---------- Filter ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  font-size: var(--fs-12);
+  line-height: var(--lh-12);
+  font-weight: 500;
+  color: var(--blue-normal);
+  background: var(--blue-light);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.chip:hover {
+  box-shadow: inset 0 0 0 1px var(--blue-normal);
+}
+
+.chip.is-active,
+.chip[aria-pressed="true"] {
+  background: var(--blue-normal);
+  color: var(--white);
+}
+
+/* ---------- Tag ---------- */
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: var(--fs-12);
+  line-height: var(--lh-12);
+  font-weight: 500;
+  color: var(--blue-normal);
+  background: var(--blue-light);
+  border-radius: var(--radius);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Card ---------- */
+.card {
+  padding: 16px 20px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: var(--radius-card);
+}
+
+.card--20 {
+  border-radius: var(--radius-card);
+}
+
+.card--link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card--link:hover {
+  background: var(--blue-light);
+}
+
+.card--tint {
+  background: linear-gradient(180deg, #FFFFFF 0%, #ABC4E1 100%);
+  box-shadow: none;
+}
+
+.placeholder-img {
+  width: 100%;
+  height: 180px;
+  background: var(--placeholder);
+  border-radius: var(--radius-card);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 16px;
+  font-size: var(--fs-12);
+  line-height: var(--lh-12);
+  font-weight: 500;
+  color: var(--blue-dark);
+  background: var(--blue-light);
+  border-radius: var(--radius);
+}
+
+.badge--teal {
+  color: var(--teal-text);
+  background: var(--teal);
+  align-self: flex-start;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: var(--fs-12);
+  line-height: var(--lh-12);
+  font-weight: 600;
+  color: var(--white);
+  background: var(--blue-normal);
+  border-radius: var(--radius);
+}
+
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  color: var(--blue-normal);
+  background: var(--blue-light);
+  border-radius: var(--radius-card);
+}
+
+.check-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-12);
+  line-height: var(--lh-12);
+  color: var(--gray);
+}
+
+.check-list li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--blue-normal);
+}
+
+/* ---------- Form ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  color: var(--blue-darker);
+  background: var(--white);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: var(--radius);
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+  border-radius: var(--radius-card);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #8A96A5;
+}
+
+.input:focus,
+.textarea:focus {
+  box-shadow: inset 0 0 0 1px var(--blue-normal);
+  outline: 2px solid var(--blue-normal);
+  outline-offset: 0;
+}
+
+.search {
+  position: relative;
+}
+
+.search .input {
+  padding-left: 44px;
+  background: var(--blue-light);
+  box-shadow: none;
+}
+
+.search svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray);
+  pointer-events: none;
+}
+
+/* ---------- Login & Register ---------- */
+body.auth {
+  background: var(--grad-auth);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+body.auth .topbar {
+  background: transparent;
+  border-bottom: 0;
+}
+
+body.auth .menu {
+  background: var(--white);
+}
+
+.auth__box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 16px;
+}
+
+.auth__title {
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: 600;
+  color: var(--blue-darker);
+  text-align: center;
+}
+
+.auth__desc {
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  color: var(--blue-dark);
+  text-align: center;
+}
+
+.auth .field label {
+  color: var(--blue-dark);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-12);
+  line-height: var(--lh-12);
+  color: var(--blue-dark);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--blue-dark);
+  opacity: .3;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: 50%;
+}
+
+.social a:hover {
+  background: var(--blue-light);
+}
+
+.auth__switch {
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  color: var(--blue-dark);
+  text-align: center;
+}
+
+.auth__switch a {
+  font-weight: 600;
+  color: var(--blue-darker);
+  text-decoration: underline;
+}
+
+/* ---------- Landing page ---------- */
+.landing h1 {
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: 700;
+  color: var(--black);
+}
+
+.landing p {
+  color: var(--black);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.hero>* {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+/* ---------- Beranda ---------- */
+.job-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+}
+
+.job-card .position {
+  font-size: var(--fs-16);
+  line-height: var(--lh-16);
+  font-weight: 600;
+  color: var(--blue-darker);
+}
+
+.job-card .meta {
+  font-size: var(--fs-12);
+  line-height: var(--lh-12);
+  color: var(--gray);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  color: var(--gray);
+}
+
+/* ---------- Profil ---------- */
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: 600;
+  color: var(--white);
+  background: var(--grad-button);
+  border-radius: 50%;
+}
+
+/* ---------- Detail ---------- */
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.article p {
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  color: var(--gray);
+  text-align: justify;
+}
+
+.req-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.req-list li {
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  color: var(--gray);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 20px;
+  text-align: center;
+  font-size: var(--fs-12);
+  line-height: var(--lh-12);
+  color: var(--gray);
+}
+
+/* =========================================================
+   GAMBAR LOWONGAN
+   ========================================================= */
+
+/* Gambar pada kartu daftar lowongan */
+.job-card-image {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--blue-light);
+}
+
+/* Gambar pada halaman detail lowongan */
+.job-detail-image {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--blue-light);
+}
+
+/* Gambar pada daftar admin */
+.job-admin-thumb {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--blue-light);
+}
+
+/* Container gambar lowongan */
+.job-image-container {
+  margin: 10px 0;
+}
+
+/* Preview gambar pada form admin */
+.job-image-preview {
+  display: block;
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-top: 10px;
+  background: #f1f3f6;
+}
+
+/* Keterangan upload gambar */
+.field small {
+  display: block;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Pilihan hapus gambar */
+.delete-image-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   LAYAR LEBIH BESAR
+   ========================================================= */
+@media (min-width: 768px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .menu,
+  .menu.is-open {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: static;
+    margin-top: 0;
+    padding: 0;
+    gap: 4px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .menu .btn,
+  .menu .btn:hover {
+    margin-top: 0;
+    margin-left: 8px;
+    width: auto;
+    padding: 8px 24px;
+  }
+
+  .page {
+    padding: 40px var(--margin) 64px;
+  }
+
+  .grid-2>*,
+  .hero>* {
+    grid-column: span 2;
+  }
+
+  .grid-2>.span-4 {
+    grid-column: span 4;
+  }
+
+  .hero {
+    align-items: center;
+  }
+
+  .page>.placeholder-img {
+    height: 260px;
+  }
+}
+
+@media (max-width: 767px) {
+  .job-card-image,
+  .job-admin-thumb {
+    height: 180px;
+  }
+
+  .job-detail-image {
+    max-height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   FITUR AKSESIBILITAS
+   ========================================================= */
+
+/* Tombol aksesibilitas */
+.akses-fab {
+  position: fixed;
+  right: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  color: #FFFFFF;
+  background: #0A7FC4;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(20, 34, 50, .3);
+  cursor: pointer;
+  transition: filter .15s ease;
+}
+
+.akses-fab:hover {
+  filter: brightness(1.15);
+}
+
+.akses-fab:focus-visible {
+  outline: 3px solid var(--blue-darker);
+  outline-offset: 3px;
+}
+
+/* Dialog aksesibilitas */
+.akses-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px var(--margin);
+  background: var(--white);
+  overflow-y: auto;
+}
+
+.akses-dialog.is-open {
+  display: flex;
+}
+
+.akses-dialog__box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.akses-dialog__title {
+  font-size: var(--fs-16);
+  line-height: var(--lh-16);
+  font-weight: 600;
+  color: var(--blue-darker);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.akses-dialog .btn[aria-pressed="true"]::before {
+  content: "\2713";
+  font-weight: 700;
+}
+
+.akses-dialog .btn[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 6px var(--blue-dark);
+}
+
+.akses-dialog__close {
+  position: absolute;
+  top: 16px;
+  right: var(--margin);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--blue-darker);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.akses-dialog__close:hover {
+  background: var(--blue-light);
+}
+
+body.akses-lock {
+  overflow: hidden;
+}
+
+/* Notifikasi visual */
+.akses-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(88px, calc(env(safe-area-inset-bottom) + 72px));
+  z-index: 110;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--margin));
+  padding: 12px 20px;
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  font-weight: 500;
+  color: var(--white);
+  background: var(--btn-nav);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 16px rgba(20, 34, 50, .25);
+  text-align: center;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.akses-toast.is-show {
+  opacity: 1;
+}
+
+@media print {
+  .akses-fab,
+  .akses-dialog,
+  .akses-toast {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   MODE TUNADAKSA
+   ========================================================= */
+html[data-akses="tunadaksa"] .btn {
+  min-height: 56px;
+  padding: 16px 28px;
+  font-size: var(--fs-16);
+  line-height: var(--lh-16);
+}
+
+html[data-akses="tunadaksa"] .btn--small {
+  min-height: 52px;
+  padding: 14px 24px;
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+}
+
+html[data-akses="tunadaksa"] .btn-row {
+  gap: 12px;
+}
+
+html[data-akses="tunadaksa"] .btn-row .btn {
+  padding: 12px;
+  white-space: normal;
+}
+
+html[data-akses="tunadaksa"] .chips {
+  gap: 12px;
+}
+
+html[data-akses="tunadaksa"] .chip {
+  height: 44px;
+  padding: 0 22px;
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+}
+
+html[data-akses="tunadaksa"] .input,
+html[data-akses="tunadaksa"] .textarea {
+  min-height: 56px;
+  padding: 16px 24px;
+  font-size: var(--fs-16);
+  line-height: var(--lh-16);
+}
+
+html[data-akses="tunadaksa"] .textarea {
+  min-height: 120px;
+}
+
+html[data-akses="tunadaksa"] .search .input {
+  padding-left: 48px;
+}
+
+html[data-akses="tunadaksa"] .stack,
+html[data-akses="tunadaksa"] .auth__box {
+  gap: 20px;
+}
+
+html[data-akses="tunadaksa"] .stack-lg {
+  gap: 32px;
+}
+
+html[data-akses="tunadaksa"] .grid-2 {
+  gap: 20px;
+}
+
+html[data-akses="tunadaksa"] .card--link {
+  min-height: 72px;
+  padding: 20px 24px;
+}
+
+html[data-akses="tunadaksa"] .job-card {
+  padding: 20px 24px;
+  gap: 16px;
+}
+
+html[data-akses="tunadaksa"] .nav-toggle {
+  width: 48px;
+  height: 48px;
+}
+
+html[data-akses="tunadaksa"] .menu {
+  gap: 8px;
+}
+
+html[data-akses="tunadaksa"] .menu a {
+  min-height: 52px;
+  padding: 14px 16px;
+  font-size: var(--fs-16);
+  line-height: var(--lh-16);
+  text-align: center;
+}
+
+html[data-akses="tunadaksa"] .menu .btn,
+html[data-akses="tunadaksa"] .menu .btn:hover {
+  min-height: 56px;
+}
+
+html[data-akses="tunadaksa"] .social {
+  gap: 24px;
+}
+
+html[data-akses="tunadaksa"] .social a {
+  width: 56px;
+  height: 56px;
+}
+
+html[data-akses="tunadaksa"] .auth__switch a,
+html[data-akses="tunadaksa"] .footer a {
+  display: inline-block;
+  padding: 12px 8px;
+}
+
+html[data-akses="tunadaksa"] .akses-fab {
+  width: 64px;
+  height: 64px;
+}
+
+html[data-akses="tunadaksa"] .akses-dialog__box {
+  gap: 20px;
+}
+
+html[data-akses="tunadaksa"] .akses-dialog__close {
+  width: 56px;
+  height: 56px;
+}
+
+@media (min-width: 768px) {
+  html[data-akses="tunadaksa"] .menu a {
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: var(--fs-14);
+    line-height: var(--lh-14);
+  }
+
+  html[data-akses="tunadaksa"] .menu .btn,
+  html[data-akses="tunadaksa"] .menu .btn:hover {
+    min-height: 48px;
+    padding: 12px 28px;
+  }
+}
+
+/* =========================================================
+   MODE LOW VISION
+   ========================================================= */
+html[data-akses="lowvision"] {
+  --lv-yellow: #FBF541;
+  --lv-olive: #979327;
+  --lv-cream: #FFFDE0;
+  --fs-12: 14px;
+  --fs-14: 16px;
+  --fs-16: 18px;
+  --fs-20: 22px;
+  --lh-12: 20px;
+  --lh-14: 24px;
+  --lh-16: 28px;
+  --lh-20: 32px;
+  color-scheme: dark;
+}
+
+html[data-akses="lowvision"] body {
+  color: var(--lv-yellow);
+  background: #000;
+  font-weight: 500;
+}
+
+html[data-akses="lowvision"] :focus-visible {
+  outline: 4px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+html[data-akses="lowvision"] .topbar :focus-visible,
+html[data-akses="lowvision"] .menu .btn:focus-visible {
+  outline-color: #000;
+}
+
+html[data-akses="lowvision"] .menu .btn:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+/* Tipografi */
+html[data-akses="lowvision"] .title,
+html[data-akses="lowvision"] .subtitle,
+html[data-akses="lowvision"] .text,
+html[data-akses="lowvision"] .text-small,
+html[data-akses="lowvision"] .text-black,
+html[data-akses="lowvision"] .landing h1,
+html[data-akses="lowvision"] .landing p,
+html[data-akses="lowvision"] .article p,
+html[data-akses="lowvision"] .req-list li,
+html[data-akses="lowvision"] .check-list li,
+html[data-akses="lowvision"] .empty,
+html[data-akses="lowvision"] .footer,
+html[data-akses="lowvision"] .field label,
+html[data-akses="lowvision"] .job-card .position,
+html[data-akses="lowvision"] .job-card .meta {
+  color: var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .check-list li::before {
+  background: var(--lv-yellow);
+}
+
+/* Header & menu */
+html[data-akses="lowvision"] .topbar {
+  background: var(--lv-yellow);
+  border-bottom: 0;
+}
+
+html[data-akses="lowvision"] .logo,
+html[data-akses="lowvision"] .nav-toggle {
+  color: #000;
+}
+
+html[data-akses="lowvision"] .nav-toggle:hover {
+  background: rgba(0, 0, 0, .15);
+}
+
+html[data-akses="lowvision"] .menu,
+html[data-akses="lowvision"] body.auth .menu {
+  background: #000;
+  box-shadow: 0 12px 16px rgba(0, 0, 0, .5);
+}
+
+html[data-akses="lowvision"] .menu a {
+  color: var(--lv-yellow);
+  text-align: center;
+}
+
+html[data-akses="lowvision"] .menu a:hover,
+html[data-akses="lowvision"] .menu a[aria-current="page"] {
+  color: #000;
+  background: var(--lv-olive);
+}
+
+html[data-akses="lowvision"] .menu .btn,
+html[data-akses="lowvision"] .menu .btn:hover {
+  color: #000;
+  background: var(--lv-yellow);
+  filter: none;
+}
+
+html[data-akses="lowvision"] .menu .btn:hover {
+  background: #FFFFFF;
+}
+
+@media (min-width: 768px) {
+  html[data-akses="lowvision"] .menu,
+  html[data-akses="lowvision"] body.auth .menu {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  html[data-akses="lowvision"] .menu a {
+    color: #000;
+  }
+
+  html[data-akses="lowvision"] .menu a:hover,
+  html[data-akses="lowvision"] .menu a[aria-current="page"] {
+    color: var(--lv-yellow);
+    background: #000;
+  }
+
+  html[data-akses="lowvision"] .menu .btn,
+  html[data-akses="lowvision"] .menu .btn:hover {
+    color: var(--lv-yellow);
+    background: #000;
+  }
+
+  html[data-akses="lowvision"] .menu .btn:hover {
+    color: #000;
+    background: #FFFFFF;
+  }
+}
+
+/* Tombol, chip, tag */
+html[data-akses="lowvision"] .btn {
+  color: #000;
+  background: var(--lv-yellow);
+  font-weight: 600;
+}
+
+html[data-akses="lowvision"] .btn:hover {
+  background: #FFFFFF;
+  filter: none;
+}
+
+html[data-akses="lowvision"] .chip {
+  color: var(--lv-yellow);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .chip:hover {
+  box-shadow: inset 0 0 0 3px #FFFFFF;
+}
+
+html[data-akses="lowvision"] .chip.is-active,
+html[data-akses="lowvision"] .chip[aria-pressed="true"] {
+  color: #000;
+  background: var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .tag,
+html[data-akses="lowvision"] .count,
+html[data-akses="lowvision"] .icon-box {
+  color: #000;
+  background: var(--lv-olive);
+}
+
+html[data-akses="lowvision"] .badge,
+html[data-akses="lowvision"] .badge--teal {
+  color: #000;
+  background: var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .avatar {
+  color: #000;
+  background: var(--lv-yellow);
+}
+
+/* Kartu */
+html[data-akses="lowvision"] .card,
+html[data-akses="lowvision"] .job-card {
+  color: var(--lv-yellow);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .card--link {
+  background: var(--lv-cream);
+  box-shadow: none;
+}
+
+html[data-akses="lowvision"] .card--link:hover {
+  background: #FFFFFF;
+}
+
+html[data-akses="lowvision"] .card--link .subtitle,
+html[data-akses="lowvision"] .card--link .text-small {
+  color: #000;
+}
+
+html[data-akses="lowvision"] .card--link .count {
+  color: var(--lv-yellow);
+  background: #000;
+}
+
+/* Landing page */
+html[data-akses="lowvision"] .landing .card {
+  background: var(--lv-yellow);
+  box-shadow: none;
+}
+
+html[data-akses="lowvision"] .landing .card .subtitle,
+html[data-akses="lowvision"] .landing .card .text,
+html[data-akses="lowvision"] .landing .card .text-small,
+html[data-akses="lowvision"] .landing .card .text-black,
+html[data-akses="lowvision"] .landing .card p,
+html[data-akses="lowvision"] .landing .card .check-list li {
+  color: #000;
+}
+
+html[data-akses="lowvision"] .landing .card .check-list li::before {
+  background: #000;
+}
+
+html[data-akses="lowvision"] .landing .card .icon-box {
+  color: var(--lv-yellow);
+  background: #000;
+}
+
+html[data-akses="lowvision"] .landing .card .chip {
+  color: #000;
+  background: var(--lv-olive);
+  box-shadow: none;
+}
+
+html[data-akses="lowvision"] .landing .card .btn {
+  color: var(--lv-yellow);
+  background: #000;
+}
+
+html[data-akses="lowvision"] .landing .card .btn:hover {
+  color: #000;
+  background: #FFFFFF;
+}
+
+html[data-akses="lowvision"] .landing .card--tint .card {
+  background: #000;
+}
+
+html[data-akses="lowvision"] .landing .card--tint .card .subtitle,
+html[data-akses="lowvision"] .landing .card--tint .card .text-small,
+html[data-akses="lowvision"] .landing .card--tint .card p {
+  color: var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .landing .card--tint .card .btn {
+  color: #000;
+  background: var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .landing .card--tint .card .btn:hover {
+  background: #FFFFFF;
+}
+
+/* Form */
+html[data-akses="lowvision"] .input,
+html[data-akses="lowvision"] .textarea,
+html[data-akses="lowvision"] .search .input {
+  color: #000;
+  background: var(--lv-cream);
+  box-shadow: none;
+}
+
+html[data-akses="lowvision"] .input::placeholder,
+html[data-akses="lowvision"] .textarea::placeholder {
+  color: #4A4A4A;
+}
+
+html[data-akses="lowvision"] .input:focus,
+html[data-akses="lowvision"] .textarea:focus {
+  outline: 4px solid #FFFFFF;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+html[data-akses="lowvision"] .search svg {
+  color: #000;
+}
+
+/* Login & Register */
+html[data-akses="lowvision"] body.auth {
+  background: #000;
+}
+
+html[data-akses="lowvision"] body.auth .topbar {
+  background: var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .auth__title,
+html[data-akses="lowvision"] .auth__desc,
+html[data-akses="lowvision"] .auth__switch,
+html[data-akses="lowvision"] .auth__switch a,
+html[data-akses="lowvision"] .auth .field label,
+html[data-akses="lowvision"] .divider {
+  color: var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .divider::before,
+html[data-akses="lowvision"] .divider::after {
+  background: var(--lv-yellow);
+  opacity: 1;
+}
+
+html[data-akses="lowvision"] .social a {
+  background: var(--lv-cream);
+  box-shadow: none;
+}
+
+html[data-akses="lowvision"] .social a:hover {
+  background: #FFFFFF;
+}
+
+/* Tombol aksesibilitas & dialog */
+html[data-akses="lowvision"] .akses-fab {
+  box-shadow: 0 0 0 3px #FFFFFF;
+}
+
+html[data-akses="lowvision"] .akses-dialog {
+  background: #000;
+}
+
+html[data-akses="lowvision"] .akses-dialog__title {
+  color: var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .akses-dialog__close {
+  color: var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .akses-dialog__close:hover {
+  background: rgba(251, 245, 65, .2);
+}
+
+html[data-akses="lowvision"] .akses-dialog .btn[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px #000, 0 0 0 6px #FFFFFF;
+}
+
+html[data-akses="lowvision"] .akses-toast {
+  color: #000;
+  background: var(--lv-yellow);
+}
+
+html[data-akses="lowvision"] .card--link svg {
+  color: #000;
+}
+
+
+/* Gambar kisah alumni dan lowongan pada admin */
+.job-admin-thumb {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    background: var(--blue-light);
+    border: 1px solid var(--border);
+}
+
+/* Preview gambar saat tambah atau edit */
+.job-image-preview {
+    display: block;
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-top: 10px;
+    background: var(--blue-light);
+}
+
+.alumni-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    display: block;
+}
+
+.alumni-image + .placeholder-img {
+    width: 100%;
+    height: 220px;
+    border-radius: 12px;
+}
